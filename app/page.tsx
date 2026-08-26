@@ -521,6 +521,7 @@ export default function Home() {
           <button className={view === "course" ? "active" : ""} onClick={() => setView("course")}>Námsleið</button>
           <button className={view === "bank" ? "active" : ""} onClick={() => setView("bank")}>Fyrirmælabanki</button>
           <button className={view === "glossary" ? "active" : ""} onClick={() => setView("glossary")}>Orðskýringar</button>
+          <a className="topnav-link" href="https://olafur1967.github.io/EInkathjalfun/" target="_blank" rel="noopener noreferrer">Einkakennsla ai</a>
         </nav>
         <div className="header-progress" aria-label={`${progress}% lokið`}>
           <span><b>{completed.length}</b> / {lessons.length}</span>
