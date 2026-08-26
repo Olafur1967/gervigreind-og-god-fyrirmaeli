@@ -52,11 +52,11 @@ button { color: inherit; }
 .brand strong { font-family: Georgia, serif; font-size: 18px; }
 .brand small { color: var(--muted); margin-top: 4px; font-size: 12px; }
 .topnav { display: flex; justify-content: center; gap: 8px; }
-.topnav button {
+.topnav button, .topnav a {
   border: 0; background: transparent; padding: 11px 14px; cursor: pointer;
-  color: var(--muted); border-radius: 999px; font-size: 14px; font-weight: 650;
+  color: var(--muted); border-radius: 999px; font-size: 14px; font-weight: 650; text-decoration: none;
 }
-.topnav button:hover, .topnav button.active { color: var(--forest); background: var(--forest-light); }
+.topnav button:hover, .topnav button.active, .topnav a:hover { color: var(--forest); background: var(--forest-light); }
 .header-progress { justify-self: end; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
 .header-progress b { color: var(--ink); }
 .header-progress i { display: block; width: 90px; height: 5px; border-radius: 5px; background: var(--paper-deep); overflow: hidden; }
