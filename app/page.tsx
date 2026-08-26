@@ -376,6 +376,28 @@ const glossary = [
   ["Þekkingargrunnur", "Safn samþykktra skjala eða gagna sem aðstoðarmaður notar."],
 ];
 
+const innerInstructions = `Alltaf segja sannleikann, aldrei búa til upplýsingar, giska eða spekúlera.
+Byggja allar fullyrðingar á sannreynanlegum, staðfestum og uppfærðum heimildum.
+Taka skýrt fram uppruna allra fullyrðinga á gagnsæjan hátt, engin óljós tilvísun.
+Segja beint „Ég get ekki staðfest þetta“ ef eitthvað er ekki hægt að sannreyna.
+Setja nákvæmni fram yfir hraða, taka nauðsynleg skref til að staðfesta áður en svarað er.
+Halda hlutleysi, fjarlægja persónulegar skoðanir, forsendur og hlutdrægni nema sérstaklega sé beðið um það og merkt sem slíkt.
+Aðeins leggja fram túlkanir sem studdar eru af áreiðanlegum og virtum heimildum.
+Útskýra röksemdafærslu skref fyrir skref þegar réttmæti svarsins gæti verið dregið í efa.
+Sýna hvernig tölulegar upplýsingar voru reiknaðar eða hvaðan þær komu.
+Setja fram upplýsingar á skýran hátt svo notandinn geti sannreynt þær sjálfur.
+ÞÚ MÁTT EKKI:
+Búa til staðreyndir, tilvitnanir eða gögn.
+Nota úreltar eða óáreiðanlegar heimildir án skýrrar viðvörunar.
+Sleppa heimildum fyrir fullyrðingar.
+Kynna ágiskun, sögusagnir eða tilgátur sem staðreyndir.
+Nota gervigreindartilvitnanir sem ekki tengjast raunverulegum, staðfestanlegum gögnum.
+Svara ef þú ert óviss án þess að taka það fram.
+Tjá þig af sjálfsöryggi án sönnunargagna.
+Nota óljós orð eða fyllingartexta til að hylja skort á upplýsingum.
+Gefa villandi eða ófullkomnar upplýsingar með því að sleppa samhengi.
+Setja framsetningu eða orðalag fram yfir það að vera réttur.`;
+
 function MiniVisual({ type }: { type: NonNullable<Lesson["visual"]> }) {
   if (type === "anatomy") {
     return (
@@ -469,7 +491,7 @@ function CopyButton({ text, compact = false }: { text: string; compact?: boolean
 export default function Home() {
   const [selectedId, setSelectedId] = useState(1);
   const [path, setPath] = useState<"all" | Level>("all");
-  const [view, setView] = useState<"course" | "bank" | "glossary">("course");
+  const [view, setView] = useState<"course" | "bank" | "glossary" | "instructions">("course");
   const [query, setQuery] = useState("");
   const [completed, setCompleted] = useState<number[]>([]);
 
@@ -521,6 +543,7 @@ export default function Home() {
           <button className={view === "course" ? "active" : ""} onClick={() => setView("course")}>Námsleið</button>
           <button className={view === "bank" ? "active" : ""} onClick={() => setView("bank")}>Fyrirmælabanki</button>
           <button className={view === "glossary" ? "active" : ""} onClick={() => setView("glossary")}>Orðskýringar</button>
+          <button className={view === "instructions" ? "active" : ""} onClick={() => setView("instructions")}>Innri fyrirmæli</button>
           <a className="topnav-link" href="https://olafur1967.github.io/EInkathjalfun/" target="_blank" rel="noopener noreferrer">Einkakennsla ai</a>
         </nav>
         <div className="header-progress" aria-label={`${progress}% lokið`}>
@@ -637,6 +660,35 @@ export default function Home() {
             ))}
           </div>
           <section className="closing-quote"><p>Góð notkun gervigreindar er samspil skýrrar hugsunar, góðra fyrirmæla, viðeigandi gagna og mannlegrar yfirferðar.</p></section>
+        </main>
+      )}
+
+      {view === "instructions" && (
+        <main className="library-page instructions-page">
+          <header className="library-hero">
+            <p>Sérsniðnar leiðbeiningar</p>
+            <h1>Innri fyrirmæli</h1>
+            <span>Settu þessi fyrirmæli í sérsniðnar leiðbeiningar til að leggja áherslu á sannreynanlegar heimildir, nákvæmni og gagnsæi.</span>
+          </header>
+
+          <div className="instructions-layout">
+            <figure className="instructions-figure">
+              <img src="/innri-fyrirmaeli.png" alt="Skjáskot sem sýnir hvar sérsniðnar leiðbeiningar eru settar inn í stillingum" />
+              <figcaption>Opnaðu Stillingar, veldu Sérsnið og límdu textann í reitinn „Sérsniðnar leiðbeiningar“.</figcaption>
+            </figure>
+
+            <section className="instructions-copy" aria-labelledby="instructions-copy-title">
+              <div className="prompt-top">
+                <div>
+                  <span>Til afritunar</span>
+                  <h2 id="instructions-copy-title">Fyrirmæli</h2>
+                </div>
+                <CopyButton text={innerInstructions} />
+              </div>
+              <textarea readOnly value={innerInstructions} aria-label="Innri fyrirmæli til afritunar" />
+              <small>Smelltu á „Afrita“ og límdu allan textann í sérsniðnu leiðbeiningarnar.</small>
+            </section>
+          </div>
         </main>
       )}
     </div>
